@@ -1,0 +1,61 @@
+[
+  {
+    "ip": "127.0.0.1",
+    "type": "SQLi",
+    "score": 100,
+    "action": "BLOCKED",
+    "time": "27/06/2026, 02:29:24 pm CAI",
+    "isoTime": "2026-06-27T11:29:24.370Z",
+    "path": "/api/auth/login",
+    "method": "POST",
+    "payload": "{\"email\":\"admin@tabibi.local' OR 1=1 --\",\"password\":\"anything\"}",
+    "analysis": {
+      "type": "SQLi",
+      "risk": "CRITICAL",
+      "target": "Database",
+      "technique": "Boolean blind injection",
+      "additionalTypes": []
+    },
+    "explanation": {
+      "userId": "admin@tabibi.local' OR 1=1 --",
+      "role": "anonymous",
+      "route": "/api/auth/login",
+      "action": "POST",
+      "threatScore": 100,
+      "detectionRule": "SQLi",
+      "reason": "Trusted/authenticated request lowered to warning sensitivity",
+      "finalDecision": "BLOCKED"
+    },
+    "fingerprint": "a98299bfce65a4c95dc7d65b59049df9",
+    "suspiciousFingerprint": false,
+    "knownIPs": [
+      "127.0.0.1"
+    ],
+    "timeCairo": "27/06/2026, 02:29:24 pm CAI",
+    "_sig": "86c7309c438ff2c0"
+  },
+  {
+    "ip": "127.0.0.1",
+    "type": "ROLE_DENIED",
+    "score": 70,
+    "action": "DENIED",
+    "method": "GET",
+    "path": "/api/medical-records?email=admin1%40tabibi.com",
+    "payload": "Role admin attempted restricted route requiring: patient, doctor",
+    "user": {
+      "id": "6a3aaadbf7557e69557b569a",
+      "email": "admin1@tabibi.com",
+      "role": "admin"
+    },
+    "explanation": {
+      "route": "/api/medical-records?email=admin1%40tabibi.com",
+      "action": "GET",
+      "reason": "Role admin attempted restricted route requiring: patient, doctor",
+      "finalDecision": "DENIED"
+    },
+    "time": "27/06/2026, 02:51:30 pm CAI",
+    "timeCairo": "27/06/2026, 02:51:30 pm CAI",
+    "isoTime": "2026-06-27T11:51:30.335Z",
+    "_sig": "241fa6ad9c5b6246"
+  }
+]

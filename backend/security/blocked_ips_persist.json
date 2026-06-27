@@ -1,0 +1,10 @@
+[
+  {
+    "ip": "127.0.0.1",
+    "reason": "auto",
+    "note": "Auto-blocked: SQLi",
+    "blockedAt": "2026-06-27T11:50:29.680Z",
+    "score": 100,
+    "hits": 1
+  }
+]
